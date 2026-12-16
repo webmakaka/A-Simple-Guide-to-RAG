@@ -77,7 +77,13 @@ $ uv pip install -r requirements.txt
 <br/>
 
 ```shell
-$ cp .env.template .env
+// Проверка доступности CUDA
+$ uv run python -c "import torch; print('CUDA доступна:', torch.cuda.is_available()); print('Видеокарта:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'не найдена')"
+```
+
+```
+CUDA доступна: True
+Видеокарта: NVIDIA GeForce GTX 1650
 ```
 
 <br/>
@@ -85,6 +91,12 @@ $ cp .env.template .env
 ```shell
 // Загружаем заранее модель, чтобы не ждать
 $ HF_HUB_ENABLE_HF_TRANSFER=1 hf download Qwen/Qwen3-Embedding-0.6B
+```
+
+<br/>
+
+```shell
+$ cp .env.template .env
 ```
 
 <br/>
