@@ -70,8 +70,8 @@ $ curl -LsSf https://astral.sh/uv/install.sh | sh
 <br/>
 
 ```shell
-$ uv init --python 3.12
-$ uv add -r requirements.txt
+$ uv venv --python 3.12
+$ uv pip install -r requirements.txt
 ```
 
 <br/>

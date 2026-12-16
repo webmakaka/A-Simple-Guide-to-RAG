@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# Включаем только базовые правила: ошибки синтаксиса (E, F) и сортировку импортов (I)
+select = ["E", "F", "I"]
+# Игнорируем длинные строки в выводах и комментариях, а также неиспользуемые выражения (важно для Jupyter)
+ignore = ["E501", "B018"]
+
+[tool.ruff.format]
+quote-style = "double"
