@@ -82,6 +82,13 @@ $ cp .env.template .env
 
 <br/>
 
+```shell
+// Загружаем заранее модель, чтобы не ждать
+$ HF_HUB_ENABLE_HF_TRANSFER=1 hf download Qwen/Qwen3-Embedding-0.6B
+```
+
+<br/>
+
 Заполняем API_KEY
 
 <br/>
