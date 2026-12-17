@@ -1,4 +1,4 @@
-langchain==0.3.19
+langchain==1.3.9
 langchain-community==0.3.18
 langchain-huggingface==0.1.2
 langchain-ollama>=0.3.0,<0.4.0
