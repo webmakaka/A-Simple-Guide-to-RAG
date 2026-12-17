@@ -111,19 +111,26 @@ $ code .
 
 <br/>
 
-## Запуск локальной модели qwen3:4b (2.5 GB):
+## Запуск локальной модели qwen3:1.7b (2.5 GB):
 
-```
+```shell
 $ curl -fsSL https://ollama.com/install.sh | sh
-$ ollama pull qwen3:4b
+$ ollama pull qwen3:1.7b
 ```
 
 <br/>
 
 ```shell
+$ ollama run qwen3:1.7b ""
+```
+
+<br/>
+
+```shell
+// Нужно чтобы моделька полностью помещалась в GPU
 $ ollama ps
-NAME        ID              SIZE      PROCESSOR         CONTEXT    RUNNER      UNTIL
-qwen3:4b    359d7dd4bcda    3.2 GB    97%/3% CPU/GPU    4096       llamacpp    2 minutes from now
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL
+qwen3:1.7b    8f68893c685c    1.7 GB    100% GPU     4096       llamacpp    4 minutes from now
 ```
 
 <br/>
