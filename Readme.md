@@ -111,7 +111,7 @@ $ code .
 
 <br/>
 
-## Запуск локальной модели qwen3:1.7b (2.5 GB):
+## Запуск локальной модели qwen3:1.7b:
 
 ```shell
 $ curl -fsSL https://ollama.com/install.sh | sh
