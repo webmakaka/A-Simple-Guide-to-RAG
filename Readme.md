@@ -108,3 +108,27 @@ $ cp .env.template .env
 ```shell
 $ code .
 ```
+
+<br/>
+
+## Запуск локальной модели qwen3:4b (2.5 GB):
+
+```
+$ curl -fsSL https://ollama.com/install.sh | sh
+$ ollama pull qwen3:4b
+```
+
+<br/>
+
+```shell
+$ ollama ps
+NAME        ID              SIZE      PROCESSOR         CONTEXT    RUNNER      UNTIL
+qwen3:4b    359d7dd4bcda    3.2 GB    97%/3% CPU/GPU    4096       llamacpp    2 minutes from now
+```
+
+<br/>
+
+```shell
+// Инфа по загрузке видео карты
+$ nvidia-smi
+```
