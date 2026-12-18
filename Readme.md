@@ -38,8 +38,8 @@ https://github.com/abhinav-kimothi/A-Simple-Guide-to-RAG
 ### ЧАСТЬ 2. СОЗДАНИЕ RAG-СИСТЕМ
 
 - :white_check_mark: :book: :hammer_and_wrench: **03.** Пайплайн индексации: создание базы знаний для RAG
-- **04.** Пайплайн генерации: создание контекстных ответов с помощью LLM
-- **05.** Оценка RAG: точность, релевантность и достоверность
+- :white_check_mark: :book: :hammer_and_wrench: **04.** Пайплайн генерации: создание контекстных ответов с помощью LLM
+- :white_check_mark: :book: :hammer_and_wrench: **05.** Оценка RAG: точность, релевантность и достоверность
 
 ### ЧАСТЬ 3. RAG В ПРОДАКШЕНЕ
 
@@ -127,7 +127,7 @@ $ ollama run qwen3:1.7b ""
 <br/>
 
 ```shell
-// Нужно чтобы моделька полностью помещалась в GPU
+// Нужно, чтобы моделька полностью помещалась в GPU
 $ ollama ps
 NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL
 qwen3:1.7b    8f68893c685c    1.7 GB    100% GPU     4096       llamacpp    4 minutes from now

@@ -2,7 +2,8 @@ from typing import Optional
 
 from langchain.evaluation import load_evaluator
 from langchain.smith import RunEvalConfig
-from langchain_openai import ChatOpenAI
+# from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 
 try:
     from langchain.schema.language_model import BaseLanguageModel
@@ -88,20 +89,36 @@ If the predicted answer contains additional helpful and accurate information tha
 
 def get_eval_config() -> RunEvalConfig:
     """Returns the evaluator for the environment."""
-    eval_llm = ChatOpenAI(
-        model="gpt-4o-mini",
-        temperature=0.0,
-        seed=42,
-        max_retries=1,
-        request_timeout=60,
+    # eval_llm = ChatOpenAI(
+    #     model="gpt-4o-mini",
+    #     temperature=0.0,
+    #     seed=42,
+    #     max_retries=1,
+    #     request_timeout=60,
+    # )
+
+    eval_llm = ChatOllama(
+        model="qwen3:1.7b",
+        temperature=0,
+        reasoning=False,
+        num_ctx=4096,
     )
+    
+
     # Use a longer-context LLM to check documents
-    faithfulness_eval_llm = ChatOpenAI(
-        model="gpt-4o-mini",
-        temperature=0.0,
-        seed=42,
-        max_retries=1,
-        request_timeout=60,
+    # faithfulness_eval_llm = ChatOpenAI(
+    #     model="gpt-4o-mini",
+    #     temperature=0.0,
+    #     seed=42,
+    #     max_retries=1,
+    #     request_timeout=60,
+    # )
+
+    faithfulness_eval_llm = ChatOllama(
+        model="qwen3:1.7b",
+        temperature=0,
+        reasoning=False,
+        num_ctx=4096,
     )
 
     return RunEvalConfig(
