@@ -11,6 +11,7 @@ except ImportError:
     from langchain_core.language_models import BaseLanguageModel
 from langsmith.evaluation.evaluator import EvaluationResult, RunEvaluator
 from langsmith.schemas import Example, Run
+from langchain_huggingface import HuggingFaceEmbeddings
 
 
 # TODO: Split this into an assertion-by-assertion evaluator
@@ -52,7 +53,7 @@ Score 10: The answer perfectly aligns with and is fully entailed by the referenc
         try:
             docs_string = self._get_retrieved_docs(run)
             docs_string = f"Reference docs:\n<DOCS>\n{docs_string}\n</DOCS>\n\n"
-            print(f"\n{docs_string[10]}\n")
+            print(f"\n{docs_string[:300]}\n")
             input_query = run.inputs["Question"]
             print(f"\nInput Query={input_query}\n")
             if run.outputs is not None and len(run.outputs) == 1:
@@ -87,8 +88,34 @@ If the predicted answer contains additional helpful and accurate information tha
 }
 
 
+class Qwen3Embeddings(HuggingFaceEmbeddings):
+
+    def embed_query(self, text: str) -> list[float]:
+        query_with_instruction = (
+                "Инструкция: Учитывая поисковый запрос, найди релевантные отрывки, которые"
+                f" отвечают на этот запрос\nЗапрос: {text}"
+        )
+        return super().embed_query(query_with_instruction)
+
+
 def get_eval_config() -> RunEvalConfig:
+
     """Returns the evaluator for the environment."""
+    
+    embeddings = Qwen3Embeddings(
+        model_name="Qwen/Qwen3-Embedding-0.6B",
+        show_progress=False,
+        model_kwargs={
+            "device": "cpu",
+            "local_files_only": True
+        },
+        encode_kwargs={
+            "normalize_embeddings": True
+        },
+    )
+
+
+
     # eval_llm = ChatOpenAI(
     #     model="gpt-4o-mini",
     #     temperature=0.0,
@@ -126,7 +153,7 @@ def get_eval_config() -> RunEvalConfig:
             RunEvalConfig.LabeledScoreString(
                 criteria=_ACCURACY_CRITERION, llm=eval_llm, normalize_by=10.0
             ),
-            RunEvalConfig.EmbeddingDistance(),
+            RunEvalConfig.EmbeddingDistance(embeddings=embeddings),
         ],
         custom_evaluators=[FaithfulnessEvaluator(llm=faithfulness_eval_llm)],
     )
