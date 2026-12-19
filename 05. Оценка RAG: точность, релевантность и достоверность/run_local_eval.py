@@ -1,8 +1,11 @@
+import json
 from types import SimpleNamespace
+
 from langchain.evaluation import load_evaluator
 from langchain_community.vectorstores import FAISS
 from langchain_ollama import ChatOllama
-from evaluators import Qwen3Embeddings, get_eval_config
+
+from evaluators import get_eval_config
 
 cfg = get_eval_config()
 acc_cfg, dist_cfg = cfg.evaluators
@@ -33,6 +36,7 @@ rag_llm = ChatOllama(
     num_ctx=2048,
 )
 
+
 def run_rag(query: str) -> tuple[list[str], str]:
     retrieved_docs = db.similarity_search(query, k=3)
     chunks = [doc.page_content for doc in retrieved_docs]
@@ -46,6 +50,7 @@ def run_rag(query: str) -> tuple[list[str], str]:
     )
     answer = rag_llm.invoke([("human", prompt)]).content
     return chunks, answer
+
 
 test_set = [
     {
@@ -72,11 +77,15 @@ for item in test_set:
         child_runs=[],
     )
     faith = faithfulness_eval.evaluate_run(fake_run)
-    print(
-        {
-            "question": item["question"],
-            "accuracy": acc.get("score"),
-            "embedding_distance": dist.get("score"),
-            "faithfulness": faith.score,
-        }
-    )
+    report = {
+        "question": item["question"],
+        "prediction": prediction,
+        "reference": item["reference"],
+        "docs_preview": [c[:150] for c in chunks],
+        "accuracy": acc.get("score"),
+        "accuracy_reasoning": acc.get("reasoning"),
+        "embedding_distance": dist.get("score"),
+        "faithfulness": faith.score,
+        "faithfulness_reasoning": faith.comment,
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
